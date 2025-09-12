@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+    <!--<property name="NOMBRE_APP" value="${spring.application.name:-orden-service}" />-->
+    <springProperty scope="context" name="NOMBRE_APP" source="spring.application.name"/>
+    <property name="ARCHIVO_LOG" value="logs/${NOMBRE_APP}.log"  />
+    <appender name="ARCHIVO" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <!-- agrega el texto del archivo log -->
+        <file>${ARCHIVO_LOG}</file>
+        <!-- dar formato json para la codificacion -->
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder" />
+        <!-- Politicas del archivo cuando caduca en este caso por el tiempo -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- renombra el archivo viejo -->
+            <fileNamePattern>logs/${NOMBRE_APP}-%d{yyyy-mm-dd}.log</fileNamePattern>
+        </rollingPolicy>
+    </appender>
+    <!-- route -->
+    <root level="INFO">
+        <appender-ref ref="ARCHIVO" />
+    </root>
+</configuration>
