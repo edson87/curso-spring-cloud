@@ -19,4 +19,5 @@ public class KafkaOrdenEventoConsumer {
         System.out.println("<<<<<<<<<<<<Evento Recibido KAFKA>>>>>>>>>>>>>>>" + ordenEvent);
         logger.info("Evento Recibido en KAFKA: ", ordenEvent);
     }
+
 }
