@@ -11,6 +11,7 @@ services:
       - C:/Users/edson/OneDrive/Documentos/curso spring avanzado - spring cloud/20250819/producto-servicio/target/logs:/host-logs2:ro
     depends_on:
       - logstash
+    ##limitando el consumo de memoria para el dockerisado
     mem_limit: 128m
     cpus: 0.25
 
@@ -22,6 +23,7 @@ services:
       - "9600:9600"
     volumes:
       - ./logstash.conf:/usr/share/logstash/pipeline/logstash.conf
+    ##limitando el consumo de memoria para el dockerisado
     environment:
       - LS_JAVA_OPTS=-Xms256m -Xmx256m
     mem_limit: 512m
@@ -38,6 +40,7 @@ services:
       - "9202:9200"
     volumes:
       - esdata:/usr/share/elasticsearch/data
+    ##limitando el consumo de memoria para el dockerisado
     mem_limit: 512m
     cpus: 0.25
 
@@ -48,6 +51,7 @@ services:
       - "5601:5601"
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ##limitando el consumo de memoria para el dockerisado
     mem_limit: 512m
     cpus: 0.25
 volumes:
