@@ -14,6 +14,9 @@ services:
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 128m
     cpus: 0.25
+    #para que trabaje en una red se crea con docker cuando estamos creando el dockerfile general
+    networks:
+      - cursoSprintBootAvanNet
 
   logstash:
     image: docker.elastic.co/logstash/logstash:8.11.1
@@ -28,6 +31,9 @@ services:
       - LS_JAVA_OPTS=-Xms256m -Xmx256m
     mem_limit: 512m
     cpus: 0.25
+    #para que trabaje en una red se crea con docker cuando estamos creando el dockerfile general
+    networks:
+      - cursoSprintBootAvanNet
 
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.11.1
@@ -43,6 +49,9 @@ services:
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 512m
     cpus: 0.25
+    #para que trabaje en una red se crea con docker cuando estamos creando el dockerfile general
+    networks:
+      - cursoSprintBootAvanNet
 
   kibana:
     image: docker.elastic.co/kibana/kibana:8.11.1
@@ -54,5 +63,12 @@ services:
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 512m
     cpus: 0.25
+    #para que trabaje en una red se crea con docker cuando estamos creando el dockerfile general
+    networks:
+      - cursoSprintBootAvanNet
+
 volumes:
   esdata:
+networks:
+  cursoSprintBootAvanNet:
+    external: true

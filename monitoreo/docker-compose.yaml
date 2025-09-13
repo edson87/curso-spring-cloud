@@ -6,7 +6,8 @@ services:
     ports:
       - "9411:9411"
     networks:
-      - observability
+      ##- observability
+      - cursoSprintBootAvanNet
     #Uso para dockerisacion
     environment:
       - JAVA_OPTS=-Xms128m -Xmx256m
@@ -14,6 +15,7 @@ services:
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 256
     cpus: 0.25
+
   prometheus:
     image: prom/prometheus
     ports:
@@ -21,7 +23,8 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
     networks:
-      - observability
+      ##- observability
+      - cursoSprintBootAvanNet
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 256
     cpus: 0.25
@@ -33,9 +36,12 @@ services:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=admin
     networks:
-      - observability
+      ##- observability
+      - cursoSprintBootAvanNet
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 256
     cpus: 0.25
 networks:
-  observability:
+  ##observability:
+  cursoSprintBootAvanNet:
+    external: true

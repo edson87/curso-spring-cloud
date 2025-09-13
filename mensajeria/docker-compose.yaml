@@ -12,7 +12,10 @@ services:
       RABBITMQ_DEFAULT_PASS: curso
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 256m
-    cpus: 0.25
+    cpus: 0.25.
+    #para que trabaje en una red se crea con docker cuando estamos creando el dockerfile general
+    networks:
+      - cursoSprintBootAvanNet
 
   zookeeper:
     image: confluentinc/cp-zookeeper:7.4.0
@@ -25,6 +28,9 @@ services:
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 512m
     cpus: 0.25
+    #para que trabaje en una red se crea con docker cuando estamos creando el dockerfile general
+    networks:
+      - cursoSprintBootAvanNet
 
   kafka:
     image: confluentinc/cp-kafka:7.4.0
@@ -48,3 +54,10 @@ services:
     ##limitando el consumo de memoria para el dockerisado
     mem_limit: 1g
     cpus: 0.25
+    #para que trabaje en una red se crea con docker cuando estamos creando el dockerfile general
+    networks:
+      - cursoSprintBootAvanNet
+
+networks:
+  cursoSprintBootAvanNet:
+    external: true
